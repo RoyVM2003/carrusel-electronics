@@ -1,7 +1,7 @@
 <!--
   COMPONENTE: Galería flotante (accordion horizontal) para Electronics & Automotriz.
   Paneles como "libro": al pasar el mouse uno se expande y los demás se comprimen a la derecha.
-  Sin flechas; navegación por hover (desktop) o click/tap (móvil).
+  Sin flechas; navegación por hover (desktop) o click/tap (móvil). Auto-play con zoom en fondo.
 -->
 <style id="electronics-hero-carousel-css">
 .ea-floating-gallery{
@@ -18,23 +18,21 @@
 .ea-floating-panel.is-expanded{flex:1 1 0;min-width:280px;max-width:100%;}
 .ea-floating-panel .panel-bg{position:absolute;inset:0;}
 .ea-floating-panel .panel-bg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.6s ease;}
-.ea-floating-panel:hover .panel-bg img,.ea-floating-panel.is-expanded .panel-bg img{transform:scale(1.05);}
+.ea-floating-panel:hover:not(.is-expanded) .panel-bg img{transform:scale(1.05);}
+@keyframes eaPanelBgZoom{0%{transform:scale(1);}100%{transform:scale(1.12);}}
+.ea-floating-panel.is-expanded .panel-bg img{animation:eaPanelBgZoom 5.5s ease-out forwards;}
 .ea-floating-panel .panel-overlay{position:absolute;inset:0;background:var(--overlay);pointer-events:none;}
-.ea-floating-panel .panel-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:clamp(0.8rem,1.5vw,1rem);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.98;transition:opacity 0.35s ease,text-shadow 0.35s ease;pointer-events:none;}
-.ea-floating-panel[data-sector="automotriz"] .panel-label{color:#00d4ff;text-shadow:0 0 20px rgba(0,212,255,0.6),0 2px 8px rgba(0,0,0,0.6);}
-.ea-floating-panel[data-sector="salud"] .panel-label{color:#34d399;text-shadow:0 0 20px rgba(52,211,153,0.6),0 2px 8px rgba(0,0,0,0.6);}
-.ea-floating-panel[data-sector="electronica"] .panel-label{color:#a78bfa;text-shadow:0 0 20px rgba(167,139,250,0.6),0 2px 8px rgba(0,0,0,0.6);}
-.ea-floating-panel[data-sector="aero"] .panel-label{color:#60a5fa;text-shadow:0 0 20px rgba(96,165,250,0.6),0 2px 8px rgba(0,0,0,0.6);}
-.ea-floating-panel[data-sector="energia"] .panel-label{color:#fbbf24;text-shadow:0 0 20px rgba(251,191,36,0.6),0 2px 8px rgba(0,0,0,0.6);}
-.ea-floating-panel[data-sector="teleco"] .panel-label{color:#f472b6;text-shadow:0 0 20px rgba(244,114,182,0.6),0 2px 8px rgba(0,0,0,0.6);}
-.ea-floating-panel[data-sector="industria40"] .panel-label{color:#fb923c;text-shadow:0 0 20px rgba(251,146,60,0.6),0 2px 8px rgba(0,0,0,0.6);}
+.ea-floating-panel .panel-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:clamp(0.8rem,1.5vw,1rem);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.98;transition:opacity 0.35s ease;pointer-events:none;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.6);}
 .ea-floating-panel:hover .panel-label,.ea-floating-panel.is-expanded .panel-label{opacity:0;}
-.ea-floating-panel .panel-caption{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 2.5rem;text-align:center;opacity:0;visibility:hidden;transition:opacity 0.4s ease,visibility 0.4s;pointer-events:none;z-index:2;}
-.ea-floating-panel:hover .panel-caption,.ea-floating-panel.is-expanded .panel-caption{opacity:1;visibility:visible;pointer-events:auto;}
-.ea-floating-panel .panel-caption h2{font-size:clamp(1.75rem,4vw,3.25rem);font-weight:800;margin-bottom:0.75rem;line-height:1.1;opacity:0;transform:translateY(8px);transition:opacity 0.4s ease 0.05s,transform 0.4s ease 0.05s,color 0.3s ease,text-shadow 0.3s ease;}
-.ea-floating-panel .panel-caption p{font-size:clamp(0.85rem,1.5vw,1rem);line-height:1.6;max-width:28rem;margin:0 auto 1.25rem;opacity:0;transform:translateY(8px);transition:opacity 0.4s ease 0.12s,transform 0.4s ease 0.12s,color 0.3s ease;}
-.ea-floating-panel .panel-caption .hero-cta-link{display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 0;margin-top:0.25rem;opacity:0;transform:translateY(8px);transition:opacity 0.4s ease 0.2s,transform 0.4s ease 0.2s,all 0.25s ease;}
-.ea-floating-panel:hover .panel-caption h2,.ea-floating-panel:hover .panel-caption p,.ea-floating-panel:hover .panel-caption .hero-cta-link,.ea-floating-panel.is-expanded .panel-caption h2,.ea-floating-panel.is-expanded .panel-caption p,.ea-floating-panel.is-expanded .panel-caption .hero-cta-link{opacity:1;transform:translateY(0);}
+.ea-floating-panel .panel-caption{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 2.5rem;text-align:center;opacity:0;visibility:hidden;transition:opacity 0.35s ease 0.02s,visibility 0.35s;pointer-events:none;z-index:2;}
+.ea-floating-panel:hover .panel-caption,.ea-floating-panel.is-expanded .panel-caption{visibility:visible;pointer-events:auto;}
+.ea-floating-panel.is-expanded.caption-ready .panel-caption{opacity:1;}
+.ea-floating-panel .panel-caption h2{font-size:clamp(2.1rem,5vw,4rem);font-weight:800;margin-bottom:0.9rem;line-height:1.1;opacity:0;transform:translateY(14px);transition:opacity 0.45s ease,transform 0.45s cubic-bezier(0.22,1,0.36,1),color 0.3s ease,text-shadow 0.3s ease;transition-delay:0s;}
+.ea-floating-panel .panel-caption p{font-size:clamp(1rem,1.75vw,1.25rem);line-height:1.6;max-width:32rem;margin:0 auto 1.35rem;opacity:0;transform:translateY(14px);transition:opacity 0.45s ease,transform 0.45s cubic-bezier(0.22,1,0.36,1),color 0.3s ease;transition-delay:0s;}
+.ea-floating-panel .panel-caption .hero-cta-link{display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 0;margin-top:0.25rem;opacity:0;transform:translateY(14px);transition:opacity 0.45s ease,transform 0.45s cubic-bezier(0.22,1,0.36,1),all 0.25s ease;transition-delay:0s;}
+.ea-floating-panel.is-expanded.caption-ready .panel-caption h2{opacity:1;transform:translateY(0);transition-delay:0.08s;}
+.ea-floating-panel.is-expanded.caption-ready .panel-caption p{opacity:1;transform:translateY(0);transition-delay:0.2s;}
+.ea-floating-panel.is-expanded.caption-ready .panel-caption .hero-cta-link{opacity:1;transform:translateY(0);transition-delay:0.32s;}
 .ea-floating-panel[data-sector="automotriz"] .panel-caption h2{color:#00d4ff;text-shadow:0 0 24px rgba(0,212,255,0.4),0 2px 12px rgba(0,0,0,0.4);}
 .ea-floating-panel[data-sector="salud"] .panel-caption h2{color:#34d399;text-shadow:0 0 24px rgba(52,211,153,0.4),0 2px 12px rgba(0,0,0,0.4);}
 .ea-floating-panel[data-sector="electronica"] .panel-caption h2{color:#a78bfa;text-shadow:0 0 24px rgba(167,139,250,0.4),0 2px 12px rgba(0,0,0,0.4);}
@@ -43,7 +41,7 @@
 .ea-floating-panel[data-sector="teleco"] .panel-caption h2{color:#f472b6;text-shadow:0 0 24px rgba(244,114,182,0.4),0 2px 12px rgba(0,0,0,0.4);}
 .ea-floating-panel[data-sector="industria40"] .panel-caption h2{color:#fb923c;text-shadow:0 0 24px rgba(251,146,60,0.4),0 2px 12px rgba(0,0,0,0.4);}
 .ea-floating-panel .panel-caption p{color:var(--text-gray);}
-.ea-floating-panel .panel-caption .hero-cta-link{background:rgba(255,255,255,0.08);backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:0.6rem 1.25rem;gap:0.5rem;}
+.ea-floating-panel .panel-caption .hero-cta-link{background:rgba(255,255,255,0.08);backdrop-filter:blur(8px);color:#fff;text-decoration:none;font-weight:600;font-size:0.95rem;border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:0.65rem 1.35rem;gap:0.5rem;}
 .ea-floating-panel .panel-caption .hero-cta-link .wa-icon{width:1.25rem;height:1.25rem;opacity:0.9;}
 .ea-floating-panel .panel-caption .hero-cta-link:hover,.ea-floating-panel .panel-caption .hero-cta-link:focus{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.4);transform:translateY(-2px);outline:none;}
 .ea-floating-gallery .hero-carousel-bottom{display:none;}
@@ -52,8 +50,9 @@
   .ea-floating-panel{flex:0 0 40px;min-width:34px;max-width:100px;}
   .ea-floating-panel.is-expanded{min-width:200px;}
   .ea-floating-panel .panel-caption{padding:1.25rem 1rem;}
-  .ea-floating-panel .panel-caption h2{font-size:clamp(1.35rem,5vw,2rem);}
-  .ea-floating-panel .panel-caption p{font-size:0.8rem;}
+  .ea-floating-panel .panel-caption h2{font-size:clamp(1.6rem,5.5vw,2.4rem);}
+  .ea-floating-panel .panel-caption p{font-size:0.95rem;}
+  .ea-floating-panel .panel-caption .hero-cta-link{font-size:0.9rem;}
 }
 </style>
 
@@ -141,30 +140,49 @@ var panels=track.querySelectorAll('.ea-floating-panel');
 var n=panels.length;
 var activeIndex=0;
 var hoverTimer=null;
-var HOVER_DELAY=420;
+var captionReadyTimer=null;
+var autoPlayTimer=null;
+var HOVER_DELAY=680;
+var EXPAND_DURATION=450;
+var AUTO_PLAY_INTERVAL=5500;
+var RIGHT_BY_ACTIVE=[
+  [],           /* 0 Automotriz */  [],           /* 1 Salud */
+  [0,6,5,4,3], /* 2 Electrónica */  [0,6,5,4],    /* 3 Aero */
+  [0,6,5],      /* 4 Energía */     [0,6],        /* 5 Teleco */
+  [0]           /* 6 Industrial */
+];
 function getOrder(i,a){
   if(i===a)return 1;
-  if(a===n-1){
-    if(i===0)return 2;
-    return 0;
-  }
-  if(i>a)return 0;
-  return 2;
+  var right=RIGHT_BY_ACTIVE[a];
+  for(var r=0;r<right.length;r++){ if(right[r]===i)return 2+r; }
+  return 0;
 }
 function updateLayout(){
+  if(captionReadyTimer){clearTimeout(captionReadyTimer);captionReadyTimer=null;}
   for(var i=0;i<n;i++){
     panels[i].style.order=getOrder(i,activeIndex);
+    panels[i].classList.remove('caption-ready');
     panels[i].classList.toggle('is-expanded',i===activeIndex);
   }
+  var activePanel=panels[activeIndex];
+  if(activePanel){captionReadyTimer=setTimeout(function(){activePanel.classList.add('caption-ready');captionReadyTimer=null;},EXPAND_DURATION);}
 }
 function setActive(idx){
-  if(idx>=0&&idx<n){activeIndex=idx;updateLayout();}
+  if(idx<0||idx>=n)return;
+  if(idx===activeIndex)return;
+  activeIndex=idx;
+  updateLayout();
 }
 function scheduleHover(idx){
   if(hoverTimer)clearTimeout(hoverTimer);
   hoverTimer=setTimeout(function(){setActive(idx);hoverTimer=null;},HOVER_DELAY);
 }
 function cancelHover(){if(hoverTimer){clearTimeout(hoverTimer);hoverTimer=null;}}
+function stopAutoPlay(){if(autoPlayTimer){clearInterval(autoPlayTimer);autoPlayTimer=null;}}
+function startAutoPlay(){
+  stopAutoPlay();
+  autoPlayTimer=setInterval(function(){setActive((activeIndex+1)%n);},AUTO_PLAY_INTERVAL);
+}
 panels.forEach(function(panel,idx){
   panel.addEventListener('mouseenter',function(){scheduleHover(idx);});
   panel.addEventListener('mouseleave',function(){cancelHover();});
@@ -177,6 +195,9 @@ panels.forEach(function(panel,idx){
   });
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){cancelHover();setActive(0);}});
+track.addEventListener('mouseenter',stopAutoPlay);
+track.addEventListener('mouseleave',startAutoPlay);
 updateLayout();
+startAutoPlay();
 })();
 </script>
